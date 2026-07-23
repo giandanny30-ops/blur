@@ -1,0 +1,1 @@
+DISCORD_TOKEN=tvoj_token_ovdje

@@ -1,0 +1,138 @@
+# 🤖 Squad Discord Bot
+
+Kompletan Discord bot sa igrama: Kaladont, Brojanje, Pecanje, Brak i Slots.
+
+## 📦 Fajlovi projekta
+
+```
+discord-bot/
+├── bot.py              ← Glavni fajl bota (sve komande)
+├── store.py            ← Čuvanje podataka (balans, brakovi, igre...)
+├── games/
+│   ├── kaladont.py     ← Igra lanca riječi
+│   ├── brojanje.py     ← Igra brojanja
+│   ├── pecanje.py      ← Pecanje (economy)
+│   ├── brak.py         ← Brak sistem
+│   └── slots.py        ← Slot mašina
+├── requirements.txt    ← Python paketi
+└── Procfile            ← Za Railway
+```
+
+---
+
+## 🚀 Kako pokrenuti (GitHub + Railway)
+
+### Korak 1 — GitHub
+
+1. Idi na **https://github.com/new** i napravi novi repozitorij
+   - Naziv: npr. `squad-bot`
+   - Vidljivost: **Private** (preporučeno)
+   - Klikni **Create repository**
+
+2. Preuzmi sve fajlove iz `discord-bot/` foldera odavde i uploaduj ih na GitHub:
+   - Klikni **Add file → Upload files**
+   - Prevuci svih 7 fajlova + `games/` folder
+   - Klikni **Commit changes**
+
+   > ⚠️ Uploaduj **samo fajlove iz `discord-bot/` foldera**, ne cijeli Replit projekt!
+
+### Korak 2 — Railway
+
+1. Idi na **https://railway.app** i prijavi se (možeš s GitHub računom)
+
+2. Klikni **New Project → Deploy from GitHub repo**
+
+3. Odaberi repozitorij koji si upravo napravio
+
+4. Railway će automatski prepoznati Python projekat
+
+5. Klikni na projekat → **Variables** tab → **Add Variable**:
+   ```
+   DISCORD_TOKEN = MTUyOTg5MjIzODYyNzQ0MjkzOA.GEnbqu.wINmTAEjd6N8ZrQlShHVJ4NJsxN5YtLI1UVK8I
+   ```
+
+6. Idi na **Settings → Deploy** i provjeri:
+   - **Start command**: `python bot.py`
+
+7. Klikni **Deploy** — bot se pokreće za ~1 minutu! ✅
+
+---
+
+## ⚠️ Obavezno u Discord Developer Portal
+
+Idi na **https://discord.com/developers/applications** → tvoja aplikacija → **Bot** tab:
+
+- ✅ **MESSAGE CONTENT INTENT** — mora biti uključeno
+- ✅ **SERVER MEMBERS INTENT** — preporučeno
+
+Bez ovoga bot neće moći čitati poruke (Kaladont i Brojanje neće raditi).
+
+---
+
+## 🎮 Komande
+
+### 🎮 Kaladont
+| Komanda | Opis |
+|---------|------|
+| `/kaladont start <rijec>` | Pokreni igru sa početnom riječju |
+| `/kaladont stop` | Završi aktivnu igru |
+
+**Pravila:** Svaka nova riječ mora počinjati sa **zadnja 2 slova** prethodne. Isti igrač ne može igrati dva puta zaredom. Svaka ispravna riječ donosi **10 🔥**.
+
+---
+
+### 🔢 Brojanje
+| Komanda | Opis |
+|---------|------|
+| `/brojanje enable` | Uključi brojanje u kanalu |
+| `/brojanje disable` | Isključi brojanje |
+| `/brojanje reset` | Resetuj na 0 |
+| `/brojanje status` | Pogledaj trenutni broj |
+
+**Kako radi:** Korisnici tipkaju brojeve u nizu (1, 2, 3...). Bot reagira sa ✅ za tačan broj ili ❌ za pogrešan (i resetuje). Isti korisnik ne može brojati dva puta zaredom.
+
+---
+
+### 🎣 Pecanje
+| Komanda | Opis |
+|---------|------|
+| `/pecaj` | Baci udicu! (30s cooldown) |
+| `/inventar` | Pogledaj uhvaćene ribe |
+
+**Ribe:** 🥾 Cipela (5🔥) → 🐟 Skuša (50🔥) → 🐠 Tropska (100🔥) → 🦞 Jastog (300🔥) → 🦈 Morski pas (500🔥) → 💰 Vreća novca (1000🔥)
+
+---
+
+### 💰 Economy
+| Komanda | Opis |
+|---------|------|
+| `/balans [@korisnik]` | Pogledaj balans |
+| `/daj @korisnik <iznos>` | Pošalji novac |
+
+Svaki korisnik počinje sa **1.000 🔥**.
+
+---
+
+### 🎰 Slots
+| Komanda | Opis |
+|---------|------|
+| `/slots <ulog>` | Zavrti slot mašinu |
+
+**Simboli:** 💎 (×10) · 7️⃣ (×7) · 🍒🍋🔔⭐🍀 (×3-4) · Par (×1.5)
+
+---
+
+### 💍 Brak
+| Komanda | Opis |
+|---------|------|
+| `/udaj-se @korisnik` | Predloži brak |
+| `/partner [@korisnik]` | Pogledaj bračni status |
+| `/razvod` | Razvedi se |
+
+---
+
+## 📝 Napomene
+
+- Podaci se čuvaju u `data.json` fajlu (automatski se pravi)
+- Na Railway, podaci se brišu pri svakom deploymentu — za trajno čuvanje koristiti Railway Volume ili PostgreSQL (kontaktirajte za upgrade)
+- Bot automatski registruje slash komande pri pokretanju
